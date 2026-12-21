@@ -1,4 +1,4 @@
-# Review Paper & Repositori GitHub: IndoNLU — Analisis Sentimen Bahasa Indonesia (SmSA) dengan IndoBERT
+[# Review Paper & Repositori GitHub: IndoNLU — Analisis Sentimen Bahasa Indonesia (SmSA) dengan IndoBERT
 
 - **Nama:** Evan Edrin  
 - **NPM:** 1052600013  
@@ -81,3 +81,4 @@ Pendekatan utama yang digunakan pada paper dan repositori acuan adalah **Deep Le
 2. **Repositori GitHub Acuan:** IndoNLP — IndoNLU Benchmark & Starter Code  
    - **Link GitHub:** https://github.com/IndoNLP/indonlu
    - **Notebook Acuan:** https://github.com/IndoNLP/indonlu/blob/master/examples/finetune_smsa.ipynb
+](https://github.com/EvanEdrin/review-m11-evanedrin/tree/main)

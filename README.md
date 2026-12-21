@@ -1,4 +1,3 @@
-# review-m11-evanedrin
 # Review Paper & Repositori GitHub: IndoNLU — Analisis Sentimen Bahasa Indonesia (SmSA) dengan IndoBERT
 
 - **Nama:** Evan Edrin  
@@ -47,7 +46,7 @@ Pendekatan utama yang digunakan pada paper dan repositori acuan adalah **Deep Le
 ### Keterbatasan
 - **Kebutuhan Komputasi Lebih Tinggi:** Berbeda dengan Logistic Regression atau BiLSTM ringan yang cukup berjalan di CPU, *fine-tuning* IndoBERT membutuhkan **GPU** (misalnya T4 di Google Colab) agar waktu pelatihan tidak terlalu lama.
 - **Keterbatasan Panjang Teks:** Arsitektur BERT membatasi panjang masukan maksimal **512 token**, sehingga dokumen yang sangat panjang harus dipotong (*truncation*).
-- **Kompatibilitas Dependensi Lama:** Repositori asli dirilis pada tahun 2020 (PyTorch & `transformers` versi lama), sehingga saat dijalankan di Google Colab versi terbaru sering memerlukan penyesuaian minor pada versi pustaka atau impor modul.
+- **Ketergantungan Struktur Folder Lokal & Dependensi:** Notebook contoh mengimpor modul lokal (`utils.forward_fn`, `utils.metrics`, `utils.data_utils`) melalui jalur relatif `../` sehingga tidak bisa langsung dijalankan mandiri di Colab tanpa mengkloning seluruh repositori terlebih dahulu.
 
 ---
 
@@ -61,10 +60,17 @@ Pendekatan utama yang digunakan pada paper dan repositori acuan adalah **Deep Le
 ## 6. Uji Coba Notebook di Google Colab
 - **Notebook Acuan yang Diuji:** [`examples/finetune_smsa.ipynb`](https://github.com/IndoNLP/indonlu/blob/master/examples/finetune_smsa.ipynb)
 - **Tautan Buka Langsung di Colab:** [Open in Google Colab](https://colab.research.google.com/github/IndoNLP/indonlu/blob/master/examples/finetune_smsa.ipynb)
-- **Langkah Uji Coba:** Membuka notebook dari GitHub ke Google Colab → *Copy to Drive* → mengaktifkan runtime **GPU (T4)** → mengkloning repositori `IndoNLP/indonlu` dan menjalankan sel *fine-tuning* SmSA.
-- **Hasil / Catatan Uji Coba:**  
-  *(Tempelkan screenshot hasil run Colab Anda di bawah ini — atau catat pesan error & langkah perbaikan jika terjadi kendala versi pustaka)*  
-  `![Hasil Uji Coba Colab](screenshot_colab.png)`
+- **Langkah yang Dicoba:** Membuka notebook langsung dari GitHub ke Google Colab, menyimpan salinan (*Copy to Drive*), lalu menjalankan sel pertama (*Run all* / *Run anyway*).
+- **Hasil & Pesan Error yang Ditemui:**  
+  Saat sel pertama dijalankan (47 detik), eksekusi berhenti pada baris 16 (`from utils.forward_fn import forward_sequence_classification`) dengan pesan **`ModuleNotFoundError: No module named 'utils'`**.
+- **Analisis Penyebab & Solusi:**  
+  Error ini terjadi karena ketika notebook dibuka langsung dari GitHub di Google Colab, hanya file `.ipynb`-nya saja yang dimuat ke sesi Colab—sedangkan modul pendukung internal milik repositori (`utils/forward_fn.py`, `utils/metrics.py`, `utils/data_utils.py`) dan dataset berada di folder induk (`../`) pada repositori GitHub. Agar dapat berjalan penuh di Colab, langkah perbaikannya adalah menambahkan sel kloning repositori di bagian atas notebook:
+  ```bash
+  !git clone https://github.com/IndoNLP/indonlu.git
+  %cd indonlu/examples
+  ```
+
+![Hasil Uji Coba Colab](screenshot_colab.png)
 
 ---
 
